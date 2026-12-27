@@ -133,7 +133,7 @@ export const Navbar = () => {
               link={link}
               onClick={close}
               aria-current={pathname === link.href ? 'page' : undefined}
-              className='border-b border-border py-5 text-2xl hover:underline'
+              className='border-b border-border py-5 text-2xl hover:underline aria-[current=page]:text-primary aria-[current=page]:underline'
             />
           ))}
           <a

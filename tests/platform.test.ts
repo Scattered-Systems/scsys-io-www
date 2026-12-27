@@ -39,6 +39,7 @@ test('the main sitemap covers editorial pages and leaves the Journal independent
     SITE.url + '/about',
     SITE.url + '/ecosystem',
     SITE.url + '/products',
+    SITE.url + '/research',
   ]);
 });
 

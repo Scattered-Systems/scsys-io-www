@@ -43,6 +43,7 @@ export const SITE = {
   nav: [
     { label: 'Ecosystem', href: '/ecosystem' },
     { label: 'Products', href: '/products' },
+    { label: 'Research', href: '/research' },
     { label: 'About', href: '/about' },
     journal,
   ] satisfies NavLink[],

@@ -8,6 +8,14 @@ export function pageMetadata(
   title: string,
   description: string,
 ): Metadata {
+  const images = [
+    {
+      url: '/opengraph-image',
+      width: 1200,
+      height: 630,
+      alt: `${SITE.title} — ${SITE.hero.lines.join(' ')}`,
+    },
+  ];
   return {
     title,
     description,
@@ -18,12 +26,14 @@ export function pageMetadata(
       url: path,
       siteName: SITE.name,
       type: 'website',
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
       creator: '@scsys_io',
+      images,
     },
   };
 }

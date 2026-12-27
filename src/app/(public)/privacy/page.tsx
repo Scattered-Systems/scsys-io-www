@@ -5,19 +5,14 @@
  * @file - page.tsx
  */
 // imports
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/components/site/article';
 import { SITE } from '@/lib/config';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: `How ${SITE.author.company} collects, uses, and protects your information.`,
-  alternates: { canonical: '/privacy' },
-  openGraph: {
-    title: 'Privacy Policy',
-    description: `Privacy Policy for ${SITE.author.company}.`,
-    url: '/privacy',
-  },
-};
+export const metadata = pageMetadata(
+  '/privacy',
+  'Privacy Policy',
+  `How ${SITE.author.company} collects, uses, and protects your information.`,
+);
 
 export default function Page() {
   return (
