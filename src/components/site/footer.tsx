@@ -4,8 +4,8 @@ import { ScsysLogo } from './logo';
 import { SiteNavLink } from './nav-link';
 
 export const Footer = () => (
-  <footer className='border-t border-border bg-card'>
-    <div className='site-container py-12'>
+  <footer className='border-t border-border bg-card' id='contact'>
+    <div className='site-container py-9'>
       <div className='grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]'>
         <div>
           <Link
@@ -50,7 +50,7 @@ export const Footer = () => (
           ))}
         </nav>
       </div>
-      <div className='mt-10 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
+      <div className='mt-6 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
         <p>
           © {new Date().getFullYear()} {SITE.author.company}
         </p>

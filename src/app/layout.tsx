@@ -16,11 +16,13 @@ export default function RootLayout({
           <a href='#content' className='skip-link'>
             Skip to content
           </a>
-          <Navbar />
-          <main id='content' tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
+          <div id='top' className='paper'>
+            <Navbar />
+            <main id='content' tabIndex={-1}>
+              {children}
+            </main>
+            <Footer />
+          </div>
         </Providers>
       </body>
     </html>

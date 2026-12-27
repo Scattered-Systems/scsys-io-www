@@ -55,15 +55,16 @@ and on manual dispatch. The container also builds on version-tag pushes.
 src/
 ├── app/                      # App Router (homepage, info routes, SEO, OG image)
 ├── components/
-│   ├── site/                 # the design layer (navbar, footer, hero, sections…)
+│   ├── site/                 # the design layer (navbar, footer, hero, article layout)
 │   └── ui/                   # shadcn/ui primitives
-├── lib/config/site.ts        # ★ single source of truth for all site content
+├── lib/config/site.ts        # shared site copy and navigation
 └── styles/globals.css        # Tailwind v4 entry + brand design system
 ```
 
-The main marketing copy and navigation live in
-[`src/lib/config/site.ts`](src/lib/config/site.ts) — edit content there, not in
-component JSX.
+Shared copy and navigation live in [`src/lib/config/site.ts`](src/lib/config/site.ts).
+The homepage introduces the company. The [public pages](<src/app/(public)>) cover
+a worked example at `/ecosystem`, product direction at `/products`, and the
+company and contact details at `/about`.
 
 ## Cloudflare Worker
 
@@ -105,7 +106,7 @@ sitemap under `/blog/`. The main Worker continues to own the site root,
 [Routes run before a Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#interaction-with-routes)
 and [match against the full URL, including query strings](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
 Before launch, verify `/blog`, `/blog?utm_source=check`, `/blog/`, and a nested
-Journal page and asset on both hosts. Confirm that `/`, `/about`, `/blogger`,
+Journal page and asset on both hosts. Confirm that `/`, `/ecosystem`, `/products`, `/about`, `/blogger`,
 and the main site's robots and sitemap still reach the main Worker.
 
 ### Containers
