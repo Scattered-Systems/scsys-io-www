@@ -55,6 +55,7 @@
     "check:dagger": "dagger scripts/verify.dag"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "6.0.0",
     "@hookform/resolvers": "^5.9.1",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",

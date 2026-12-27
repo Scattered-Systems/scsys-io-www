@@ -3,6 +3,7 @@ import { SITE } from '@/lib/config';
 import { Providers } from '@/components/site/providers';
 import { Navbar } from '@/components/site/navbar';
 import { Footer } from '@/components/site/footer';
+import '@fontsource-variable/inter';
 import '@/styles/globals.css';
 
 export default function RootLayout({

@@ -4,19 +4,17 @@ import { Section, SectionHeader } from '@/components/site/section';
 
 export const About = () => (
   <Section id='about' className='bg-card'>
-    <div className='grid gap-10 md:grid-cols-[1.1fr_1fr] md:gap-24'>
+    <div className='grid gap-6 md:grid-cols-[0.95fr_1.05fr]'>
       <SectionHeader title={SITE.aboutTitle} />
       <div>
-        {SITE.about.map((paragraph) => (
-          <p key={paragraph} className='mb-5 text-lg text-muted-foreground'>
-            {paragraph}
-          </p>
-        ))}
+        <p className='mb-5 max-w-[50ch] text-lg leading-relaxed text-muted-foreground'>
+          {SITE.about[0]}
+        </p>
         <Link
           href='/about'
           className='site-link inline-flex min-h-11 items-center'
         >
-          About Scattered-Systems
+          More about the company
         </Link>
       </div>
     </div>

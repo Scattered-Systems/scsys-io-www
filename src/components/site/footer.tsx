@@ -15,7 +15,6 @@ export const Footer = () => (
           >
             <ScsysLogo aria-hidden='true' />
           </Link>
-          <p className='mt-3 text-sm text-muted-foreground'>{SITE.name}</p>
           <p className='mt-5 max-w-xs text-lg'>{SITE.tagline}</p>
         </div>
         <nav

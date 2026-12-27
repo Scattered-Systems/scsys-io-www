@@ -7,7 +7,7 @@ import { SITE } from '@/lib/config';
 import { ScsysLogo } from './logo';
 import { SiteNavLink } from './nav-link';
 import { ThemeToggle } from './theme-toggle';
-import { ctaPrimary } from './cta';
+import { ctaPrimary, ctaSecondary } from './cta';
 
 const MENU_ID = 'site-mobile-menu';
 const HASH_IDS = SITE.nav
@@ -46,7 +46,7 @@ export const Navbar = () => {
     document.body.style.overflow = 'hidden';
     dialog.showModal();
     closeRef.current?.focus();
-    const desktop = window.matchMedia('(min-width: 1024px)');
+    const desktop = window.matchMedia('(min-width: 64rem)');
     const onResize = () => {
       if (desktop.matches) dialog.close();
     };
@@ -68,7 +68,7 @@ export const Navbar = () => {
       <header className='fixed inset-x-0 top-0 z-50 border-b border-border bg-background'>
         <nav
           aria-label='Main navigation'
-          className='site-container flex min-h-20 items-center justify-between gap-4'
+          className='site-container flex min-h-20 items-center justify-between gap-1'
         >
           <Link
             href='/'
@@ -96,7 +96,7 @@ export const Navbar = () => {
           <div className='flex items-center gap-2'>
             <a
               href={SITE.cta.href}
-              className={`${ctaPrimary} hidden lg:inline-flex`}
+              className={`${ctaSecondary} hidden lg:inline-flex`}
             >
               {SITE.cta.label}
             </a>

@@ -29,11 +29,10 @@ export const SITE = {
   },
   tagline: 'Harmonizing compute. Distributing possibility.',
   intro:
-    'Scattered-Systems is building an ecosystem where you can shape your own digital workspace and collaborate across spaces people control.',
+    'Scattered-Systems is building a digital workspace that fits the way you research, write, and work with others.',
   hero: {
     lines: ['Digital spaces', 'you can shape.'],
     primary: { label: 'Explore the ecosystem', href: '/#ecosystem' },
-    secondary: contact,
   },
   nav: [
     { label: 'Ecosystem', href: '/#ecosystem' },
@@ -58,45 +57,13 @@ export const SITE = {
   email: 'support@scsys.io',
   cta: contact,
   ecosystem: {
-    title: 'Your own workspace. Room to work together.',
-    lede: 'Our vision starts with two products. Proton is centered on your personal work. Reaction is centered on the people and organizations you work with.',
-    projects: [
-      {
-        name: 'Proton',
-        role: 'Personal workspace',
-        description: 'A space for creating, reading, and organizing your work.',
-        href: '/#proton',
-      },
-      {
-        name: 'Reaction',
-        role: 'Collaboration across workspaces',
-        description:
-          'A way to connect with others and coordinate work across the spaces each of you controls.',
-        href: '/#reaction',
-      },
-    ],
+    title: 'From a first draft to a shared project.',
+    lede: 'Imagine writing a field guide. You’ve gathered maps, notes, and sketches. Now a friend wants to help. How do you work on the same guide when you each organize things differently?',
   },
   proton: {
     name: 'Proton',
-    title: 'A workspace for the way you work.',
-    lede: 'Proton is our vision for a personal workspace where you can read, create, and pick up where you left off.',
-    status: 'Product direction',
-    goals: [
-      {
-        title: 'Read and create in one place',
-        description:
-          'Keep the material you’re reading close to the work you’re creating.',
-      },
-      {
-        title: 'Pick up where you left off',
-        description:
-          'Keep projects and their supporting materials easy to find when you come back.',
-      },
-      {
-        title: 'Make the space your own',
-        description: 'Shape your workspace around the work you do.',
-      },
-    ],
+    title: 'A space of your own',
+    lede: 'We’re designing Proton as a personal workspace. The idea is to arrange your maps and notes alongside a draft, then pick up where you left off when you come back.',
     cta: {
       label: 'Ask about Proton',
       href: 'mailto:support@scsys.io?subject=Proton',
@@ -104,18 +71,17 @@ export const SITE = {
   },
   reaction: {
     name: 'Reaction',
-    title: 'Work together across workspaces.',
-    lede: 'Reaction is our vision for collaboration across spaces people and organizations control. It’s designed around the relationships behind shared work, from finding people to work with to coordinating a project.',
-    status: 'Product direction',
+    title: 'A way to work together',
+    lede: 'Our vision for Reaction is to connect independent workspaces. You could organize the guide by chapter while your friend works by location, both contributing to the same project.',
     cta: {
       label: 'Ask about Reaction',
       href: 'mailto:support@scsys.io?subject=Reaction',
     },
   },
-  aboutTitle: 'More say in how you work online.',
+  aboutTitle: 'About Scattered-Systems',
   about: [
-    'Scattered-Systems is an ecosystem and platform company founded by Joe McCain III. Our goal is to give people more control over the digital spaces where they work and more ways to work with others.',
-    'That goal guides Proton, a personal workspace, and Reaction, a way to collaborate across independently controlled workspaces.',
+    'Joe McCain III founded Scattered-Systems to give people more say in how they work online. We’re building an ecosystem of connected products that lets each person shape their own digital space.',
+    'Proton is our vision for a personal workspace. Reaction explores how people and organizations could work together across those spaces.',
   ],
   facts: [
     { label: 'Company', value: 'Scattered-Systems, LLC' },
@@ -123,9 +89,9 @@ export const SITE = {
     { label: 'Product direction', value: 'Proton · Reaction' },
   ] satisfies Fact[],
   contact: {
-    title: 'Start a conversation.',
+    title: 'How do you work?',
     description:
-      'Tell us how you work today, or ask us about Proton, Reaction, or Scattered-Systems.',
+      'Tell us what you’d want in your workspace, or ask us about our plans for Proton and Reaction.',
   },
   journal,
 } as const;
