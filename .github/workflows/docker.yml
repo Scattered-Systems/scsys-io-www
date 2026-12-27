@@ -6,9 +6,10 @@ concurrency:
 
 on:
   pull_request:
-    branches: [main, master]
+    branches: [main]
+    types: [ready_for_review]
   push:
-    branches: [main, master]
+    branches: [main]
     tags: [latest, v*.*.*]
   workflow_dispatch:
     inputs:

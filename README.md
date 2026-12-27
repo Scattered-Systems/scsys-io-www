@@ -16,21 +16,38 @@ ecosystem and the product direction for Proton and Reaction.
 
 ## Develop
 
-```bash
-bun install
-bun run dev        # http://localhost:3000
+The pinned flake provides Node, Bun, Git and the Dagger CLI. Use `nix develop`
+or run `direnv allow` once with Nix flakes enabled. Outside Nix, use the Node
+version in `.node-version`, the Bun version in `package.json`, and Dagger 1.0.0 for containerized checks.
+
+The direnv setup loads the flake, then the local dotenv files and
+`.envrc.local`. To use the existing Vault helpers, set
+`export SCSYS_LOAD_VAULT=1` in the ignored `.envrc.local`. Verification does not require a Vault profile or credentials.
+
+```sh
+bun install --frozen-lockfile
+bun run hooks:install
+bun run dev
 ```
 
-## Scripts
+The opt-in Git hooks check staged whitespace and run tests before commits, then
+run `bun run verify` before pushes. An existing hooks path or active hook takes
+precedence and can call the same commands.
 
-| Script              | Purpose                                   |
-| ------------------- | ----------------------------------------- |
-| `bun run dev`       | Start the dev server                      |
-| `bun run build`     | Production build                          |
-| `bun run start`     | Serve the production build                |
-| `bun run lint`      | Lint with ESLint                          |
-| `bun run fmt`       | Format with Prettier                      |
-| `bun run cf:deploy` | Build + deploy to Cloudflare via OpenNext |
+| Command                          | Purpose                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `bun run verify`                 | Lint, generate Next.js route types, type-check, test, and build                 |
+| `bun run check:dagger`           | Run verification and the OpenNext build using the Dockerfile's pinned toolchain |
+| `bun run cf:build`               | Build the Cloudflare Worker locally                                             |
+| `bun run cf:preview -- --local`  | Serve the Worker with local bindings                                            |
+| `bun run wrangler:typegen`       | Generate local Worker binding types                                             |
+| `bun run shadcn:add <component>` | Add a component with the pinned shadcn CLI                                      |
+
+Dagger uses a local OCI engine such as Docker. Its source allowlist covers the
+build and test inputs. Tests cover the Journal mount, the main Worker domains,
+and Worker-first handling for API and admin paths. GitHub runs validation when
+a PR targeting `main` is marked ready for review, when a change reaches `main`,
+and on manual dispatch. The container also builds on version-tag pushes.
 
 ## Structure
 
@@ -48,17 +65,33 @@ The main marketing copy and navigation live in
 [`src/lib/config/site.ts`](src/lib/config/site.ts) — edit content there, not in
 component JSX.
 
-## Deploy
+## Cloudflare Worker
 
-Primary target is **Cloudflare Workers** via OpenNext:
+`wrangler.jsonc` is the Worker configuration. OpenNext generates the Worker
+bundle and its static asset directory from the source. Cloudflare serves
+fingerprinted Next.js assets with immutable caching via `public/_headers`.
+Other static files use the platform's revalidation default. The Worker handles
+`/api` and `/admin` before looking up static assets. Those paths and the
+temporary Journal index use `private, no-store`.
 
-```bash
-bun run cf:deploy
-```
+Public configuration comes from `.env.example` and `wrangler.jsonc`.
+`NEXT_PUBLIC_SITE_URL` sets the metadata origin. Set it in the build
+environment for non-production builds. `NEXT_PUBLIC_BUILD_OUTPUT` and
+`NEXT_PUBLIC_SUPABASE_URL` are optional build inputs. The reusable Turnstile
+component takes the public `NEXT_PUBLIC_CF_TURNSTILE_SITE_KEY` only if enabled.
+The site currently requires no Worker secrets. The existing Workers bindings
+are `ASSETS`, `IMAGES`, `WORKER_SELF_REFERENCE`, `NEXT_INC_CACHE_R2_BUCKET`,
+and `KV`. Wrangler authentication for a separately approved release comes
+from the operator's Cloudflare session or a scoped `CLOUDFLARE_API_TOKEN`.
 
-A multi-stage Dockerfile uses Node 24.19.0 and Bun 1.3.10 to build the standalone
-Next.js server, then runs it as a non-root Node process. Local environment files
-are excluded from image layers; Compose supplies `.env` at runtime.
+GitHub's Cloudflare workflow builds locally. Cloudflare Workers Builds branch
+controls are configured separately in the Cloudflare dashboard. Confirm the
+production branch and disable unauthorized preview builds there. Use a
+separately approved Wrangler release for deployment.
+
+The multi-stage Dockerfile pins Node and Bun by image digest. It builds the
+standalone Next.js server and runs it as a non-root user. Compose supplies
+local runtime variables outside the image.
 
 ### Journal cutover
 
@@ -77,8 +110,7 @@ and the main site's robots and sitemap still reach the main Worker.
 
 ### Containers
 
-The container destination is `ghcr.io/scattered-systems/scsys-io-www`. Pull
-requests, branch pushes, and tag pushes build and check the container without
+The container destination is `ghcr.io/scattered-systems/scsys-io-www`. Integration checks and version-tag pushes build the container without
 logging into a registry or publishing it. The local Compose tag is `:local`.
 
 Publishing is an explicit `Container` workflow dispatch on `main` with `publish`

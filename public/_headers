@@ -1,0 +1,3 @@
+# OpenNext serves fingerprinted build assets directly through Workers Assets.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
