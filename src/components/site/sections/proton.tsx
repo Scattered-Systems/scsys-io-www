@@ -25,10 +25,10 @@ export const Proton = () => (
         </div>
       </div>
       <ul className='divide-y divide-border border-y border-border'>
-        {SITE.proton.features.map((feature) => (
-          <li key={feature.title} className='py-7 first:pt-7'>
-            <h3 className='text-xl font-medium'>{feature.title}</h3>
-            <p className='mt-3 text-muted-foreground'>{feature.description}</p>
+        {SITE.proton.goals.map((goal) => (
+          <li key={goal.title} className='py-7 first:pt-7'>
+            <h3 className='text-xl font-medium'>{goal.title}</h3>
+            <p className='mt-3 text-muted-foreground'>{goal.description}</p>
           </li>
         ))}
       </ul>

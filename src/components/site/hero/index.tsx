@@ -32,7 +32,6 @@ export const Hero = () => (
         </div>
         <LatticeField />
       </div>
-      <p className='mt-12 text-sm text-muted-foreground'>{SITE.hero.note}</p>
     </div>
   </section>
 );

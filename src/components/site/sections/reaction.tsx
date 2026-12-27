@@ -14,7 +14,6 @@ export const Reaction = () => (
       </h2>
       <div>
         <p className='text-lg text-muted-foreground'>{SITE.reaction.lede}</p>
-        <p className='mt-5 text-muted-foreground'>{SITE.reaction.detail}</p>
         <span className='site-status mt-5'>{SITE.reaction.status}</span>
         <div className='mt-8'>
           <a href={SITE.reaction.cta.href} className={ctaSecondary}>

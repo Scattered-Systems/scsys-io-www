@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { SITE } from '@/lib/config';
 import { ScsysLogo } from './logo';
+import { SiteNavLink } from './nav-link';
 import { ThemeToggle } from './theme-toggle';
 import { ctaPrimary } from './cta';
 
@@ -78,9 +79,9 @@ export const Navbar = () => {
           </Link>
           <div className='hidden items-center lg:flex'>
             {SITE.nav.map((link) => (
-              <Link
+              <SiteNavLink
                 key={link.href}
-                href={link.href}
+                link={link}
                 aria-current={
                   current(link.href)
                     ? link.href.startsWith('/#')
@@ -89,9 +90,7 @@ export const Navbar = () => {
                     : undefined
                 }
                 className='site-nav-link'
-              >
-                {link.label}
-              </Link>
+              />
             ))}
           </div>
           <div className='flex items-center gap-2'>
@@ -160,9 +159,9 @@ export const Navbar = () => {
           className='site-container flex flex-col py-8'
         >
           {SITE.nav.map((link) => (
-            <Link
+            <SiteNavLink
               key={link.href}
-              href={link.href}
+              link={link}
               onClick={close}
               aria-current={
                 current(link.href)
@@ -172,9 +171,7 @@ export const Navbar = () => {
                   : undefined
               }
               className='border-b border-border py-5 text-2xl hover:underline'
-            >
-              {link.label}
-            </Link>
+            />
           ))}
           <a
             href={SITE.cta.href}

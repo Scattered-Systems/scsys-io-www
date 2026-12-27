@@ -10,7 +10,7 @@ export const Ecosystem = () => (
         {SITE.ecosystem.lede}
       </p>
     </div>
-    <div className='mt-12 grid gap-x-10 md:grid-cols-3'>
+    <div className='mt-12 grid gap-x-10 md:grid-cols-2'>
       {SITE.ecosystem.projects.map((project) => (
         <a key={project.name} href={project.href} className='site-product-link'>
           <div className='flex items-center justify-between gap-4'>
@@ -21,13 +21,9 @@ export const Ecosystem = () => (
           </div>
           <p className='mt-3 font-medium'>{project.role}</p>
           <p className='mt-3 text-muted-foreground'>{project.description}</p>
-          <span className='site-status mt-6'>{project.status}</span>
         </a>
       ))}
     </div>
-    <p className='mt-5 max-w-3xl text-sm text-muted-foreground'>
-      {SITE.ecosystem.note}
-    </p>
   </Section>
 );
 export default Ecosystem;

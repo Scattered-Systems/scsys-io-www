@@ -47,9 +47,8 @@ export const metadata: Metadata = {
     'scsys',
     'Proton',
     'Reaction',
-    'Eryon',
     'digital workspace',
-    'distributed systems',
+    'workspace collaboration',
   ],
   openGraph: {
     type: 'website',

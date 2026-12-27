@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { SITE } from '@/lib/config';
 
-export const alt = `${SITE.title} — ${SITE.tagline}`;
+export const alt = `${SITE.title} — ${SITE.hero.lines.join(' ')}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 

@@ -2,19 +2,17 @@
 
 [![License](https://img.shields.io/github/license/scattered-systems/scsys-io?style=for-the-badge&logo=github)](LICENSE)
 
-The official website for **Scattered-Systems, LLC** — the all-in-one portal for
-self-orchestrating cloud clusters, powered by **Eryon**, a topological substrate
-whose harmonic orchestration is derived from the neo-Riemannian theory of music.
+The public company website for **Scattered-Systems, LLC**. It introduces the
+ecosystem and the product direction for Proton and Reaction.
 
-> Cloud clusters, in harmony.
+> Harmonizing compute. Distributing possibility.
 
 ## Stack
 
 - **Next.js 16** (App Router, React 19, React Compiler)
-- **Tailwind CSS v4** + **shadcn/ui** (new-york / zinc primitives)
-- **three.js** — the hero's generalized-Tonnetz "Harmonic Lattice" animation
-- **motion** (scroll reveals) · **next-themes** (dark-first) · **sonner**
-- **Bun** toolchain · **OpenNext → Cloudflare** deploy
+- **Tailwind CSS v4** and **shadcn/ui** components
+- **next-themes** with a light default
+- **Bun** toolchain and **OpenNext** for Cloudflare Workers
 
 ## Develop
 
@@ -25,13 +23,13 @@ bun run dev        # http://localhost:3000
 
 ## Scripts
 
-| Script | Purpose |
-| --- | --- |
-| `bun run dev` | Start the dev server |
-| `bun run build` | Production build |
-| `bun run start` | Serve the production build |
-| `bun run lint` | Lint with ESLint |
-| `bun run fmt` | Format with Prettier |
+| Script              | Purpose                                   |
+| ------------------- | ----------------------------------------- |
+| `bun run dev`       | Start the dev server                      |
+| `bun run build`     | Production build                          |
+| `bun run start`     | Serve the production build                |
+| `bun run lint`      | Lint with ESLint                          |
+| `bun run fmt`       | Format with Prettier                      |
 | `bun run cf:deploy` | Build + deploy to Cloudflare via OpenNext |
 
 ## Structure
@@ -41,13 +39,12 @@ src/
 ├── app/                      # App Router (homepage, info routes, SEO, OG image)
 ├── components/
 │   ├── site/                 # the design layer (navbar, footer, hero, sections…)
-│   │   └── hero/scene.tsx    # the generalized-Tonnetz WebGL animation
 │   └── ui/                   # shadcn/ui primitives
 ├── lib/config/site.ts        # ★ single source of truth for all site content
 └── styles/globals.css        # Tailwind v4 entry + brand design system
 ```
 
-All copy, links, features, and capabilities live in
+The main marketing copy and navigation live in
 [`src/lib/config/site.ts`](src/lib/config/site.ts) — edit content there, not in
 component JSX.
 
@@ -62,6 +59,21 @@ bun run cf:deploy
 A multi-stage Dockerfile uses Node 24.19.0 and Bun 1.3.10 to build the standalone
 Next.js server, then runs it as a non-root Node process. Local environment files
 are excluded from image layers; Compose supplies `.env` at runtime.
+
+### Journal cutover
+
+The main Worker serves `scsys.io` and `www.scsys.io` as Custom Domains. Journal
+links make a full page navigation to `/blog`. The main site has an unindexed
+fallback at that path for local development and before cutover.
+
+Reserve only `/blog` and `/blog/*` for the Journal Worker. Keep its assets and
+sitemap under `/blog/`. The main Worker continues to own the site root,
+`/robots.txt`, and `/sitemap.xml`. Cloudflare
+[Routes run before a Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#interaction-with-routes)
+and [match against the full URL, including query strings](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
+Before launch, verify `/blog`, `/blog?utm_source=check`, `/blog/`, and a nested
+Journal page and asset on both hosts. Confirm that `/`, `/about`, `/blogger`,
+and the main site's robots and sitemap still reach the main Worker.
 
 ### Containers
 
