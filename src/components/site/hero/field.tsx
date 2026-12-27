@@ -20,13 +20,6 @@ export function WorkspaceField() {
         >
           <path d='M0 0V5' stroke='var(--structural)' strokeWidth='1.5' />
         </pattern>
-        <clipPath id='map-bounds'>
-          <rect width='196' height='188' rx='3' />
-        </clipPath>
-        <path
-          id='contour'
-          d='M-38 -13C-34 -31 -12 -24 -5 -38S22 -53 22 -29S54 -1 41 21S1 25 -6 36S-44 29 -38 -13Z'
-        />
       </defs>
 
       {/* Registration marks and perpendicular guides between planes. */}
@@ -58,66 +51,7 @@ export function WorkspaceField() {
 
       {/* The reference sheet sits above the other pieces. */}
       <g transform='matrix(.86 .475 -.86 .475 320 26)'>
-        <rect
-          x='7'
-          y='7'
-          width='196'
-          height='188'
-          rx='3'
-          fill='var(--scsys-blue-steel)'
-          stroke='var(--scsys-slate)'
-        />
-        <rect
-          x='4'
-          y='4'
-          width='196'
-          height='188'
-          rx='3'
-          fill='var(--scsys-soft-grey)'
-          stroke='var(--scsys-slate)'
-        />
-        <rect
-          width='196'
-          height='188'
-          rx='3'
-          fill='var(--scsys-white)'
-          stroke='var(--scsys-slate)'
-        />
-        <g
-          clipPath='url(#map-bounds)'
-          fill='none'
-          stroke='var(--scsys-blue-steel)'
-          strokeWidth='.85'
-        >
-          {[
-            'translate(44 31) rotate(-40)',
-            'translate(159 161) rotate(155)',
-          ].map((position) => (
-            <g key={position} transform={position}>
-              {Array.from({ length: 16 }, (_, i) => (
-                <use
-                  key={i}
-                  href='#contour'
-                  transform={`scale(${0.15 + i * 0.13})`}
-                  vectorEffect='non-scaling-stroke'
-                />
-              ))}
-            </g>
-          ))}
-          <path
-            d='M0 151Q25 140 36 114T77 82T125 51T162 33L196 8'
-            stroke='var(--scsys-matte-carmine)'
-            strokeWidth='3'
-          />
-          <circle
-            cx='77'
-            cy='82'
-            r='5'
-            fill='var(--scsys-white)'
-            stroke='var(--scsys-matte-carmine)'
-            strokeWidth='3'
-          />
-        </g>
+        <MapSheet />
       </g>
 
       <g transform='matrix(.86 .475 -.86 .475 506 85)'>
@@ -223,5 +157,80 @@ export function WorkspaceField() {
         />
       </g>
     </svg>
+  );
+}
+
+export function MapSheet() {
+  return (
+    <>
+      <defs>
+        <clipPath id='map-bounds'>
+          <rect width='196' height='188' rx='3' />
+        </clipPath>
+        <path
+          id='contour'
+          d='M-38 -13C-34 -31 -12 -24 -5 -38S22 -53 22 -29S54 -1 41 21S1 25 -6 36S-44 29 -38 -13Z'
+        />
+      </defs>
+      <rect
+        x='7'
+        y='7'
+        width='196'
+        height='188'
+        rx='3'
+        fill='var(--scsys-blue-steel)'
+        stroke='var(--scsys-slate)'
+      />
+      <rect
+        x='4'
+        y='4'
+        width='196'
+        height='188'
+        rx='3'
+        fill='var(--scsys-soft-grey)'
+        stroke='var(--scsys-slate)'
+      />
+      <rect
+        width='196'
+        height='188'
+        rx='3'
+        fill='var(--scsys-white)'
+        stroke='var(--scsys-slate)'
+      />
+      <g
+        clipPath='url(#map-bounds)'
+        fill='none'
+        stroke='var(--scsys-blue-steel)'
+        strokeWidth='.85'
+      >
+        {['translate(44 31) rotate(-40)', 'translate(159 161) rotate(155)'].map(
+          (position) => (
+            <g key={position} transform={position}>
+              {Array.from({ length: 16 }, (_, i) => (
+                <use
+                  key={i}
+                  href='#contour'
+                  transform={`scale(${0.15 + i * 0.13})`}
+                  vectorEffect='non-scaling-stroke'
+                />
+              ))}
+            </g>
+          ),
+        )}
+        <path
+          d='M0 151Q25 140 36 114T77 82T125 51T162 33L196 8'
+          stroke='var(--scsys-matte-carmine)'
+          strokeWidth='3'
+        />
+        <circle
+          cx='77'
+          cy='82'
+          r='5'
+          fill='var(--scsys-white)'
+          stroke='var(--scsys-matte-carmine)'
+          strokeWidth='3'
+        />
+      </g>
+    </>
   );
 }

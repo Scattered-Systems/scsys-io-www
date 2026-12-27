@@ -10,34 +10,14 @@ import { ThemeToggle } from './theme-toggle';
 import { ctaPrimary, ctaSecondary } from './cta';
 
 const MENU_ID = 'site-mobile-menu';
-const HASH_IDS = SITE.nav
-  .filter((link) => link.href.startsWith('/#'))
-  .map((link) => link.href.slice(2));
 
 export const Navbar = () => {
   const pathname = usePathname();
-  const [active, setActive] = React.useState('');
   const [open, setOpen] = React.useState(false);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const closeRef = React.useRef<HTMLButtonElement>(null);
   const close = () => dialogRef.current?.close();
-
-  React.useEffect(() => {
-    if (pathname !== '/') return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
-      },
-      { rootMargin: '-20% 0px -55% 0px' },
-    );
-    HASH_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [pathname]);
 
   React.useEffect(() => {
     const dialog = dialogRef.current;
@@ -58,17 +38,12 @@ export const Navbar = () => {
     };
   }, [open]);
 
-  const current = (href: string) =>
-    href.startsWith('/#')
-      ? pathname === '/' && active === href.slice(2)
-      : pathname === href;
-
   return (
     <>
-      <header className='fixed inset-x-0 top-0 z-50 border-b border-border bg-background'>
+      <header className='fixed inset-x-0 top-0 z-50 bg-background'>
         <nav
           aria-label='Main navigation'
-          className='site-container flex min-h-20 items-center justify-between gap-1'
+          className='site-container flex min-h-20 border-b border-foreground items-center justify-between gap-1'
         >
           <Link
             href='/'
@@ -82,13 +57,7 @@ export const Navbar = () => {
               <SiteNavLink
                 key={link.href}
                 link={link}
-                aria-current={
-                  current(link.href)
-                    ? link.href.startsWith('/#')
-                      ? 'location'
-                      : 'page'
-                    : undefined
-                }
+                aria-current={pathname === link.href ? 'page' : undefined}
                 className='site-nav-link'
               />
             ))}
@@ -163,14 +132,8 @@ export const Navbar = () => {
               key={link.href}
               link={link}
               onClick={close}
-              aria-current={
-                current(link.href)
-                  ? link.href.startsWith('/#')
-                    ? 'location'
-                    : 'page'
-                  : undefined
-              }
-              className='border-b border-border py-5 text-2xl hover:underline'
+              aria-current={pathname === link.href ? 'page' : undefined}
+              className='border-b border-border py-5 text-2xl hover:underline aria-[current=page]:text-primary aria-[current=page]:underline'
             />
           ))}
           <a

@@ -1,11 +1,11 @@
-import { ArrowDown } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { SITE } from '@/lib/config';
 import { WorkspaceField } from './field';
-import { ctaPrimary } from '@/components/site/cta';
 
 export const Hero = () => (
-  <section id='top' className='border-b border-border pt-20'>
-    <div className='site-container grid items-center gap-6 py-12 sm:py-16 md:grid-cols-[0.95fr_1.05fr] lg:py-20'>
+  <section id='ecosystem' className='pt-20'>
+    <div className='site-container grid items-center gap-6 pt-12 pb-6 sm:py-12 md:grid-cols-[0.95fr_1.05fr] lg:py-14'>
       <div>
         <h1 className='hero-title'>
           {SITE.hero.lines.map((line) => (
@@ -14,13 +14,13 @@ export const Hero = () => (
             </span>
           ))}
         </h1>
-        <p className='mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground lg:text-xl'>
+        <p className='mt-6 max-w-[37ch] text-lg leading-relaxed text-muted-foreground lg:text-xl'>
           {SITE.intro}
         </p>
-        <a href={SITE.hero.primary.href} className={`${ctaPrimary} mt-8`}>
+        <Link href={SITE.hero.primary.href} className='reading-link mt-6'>
           {SITE.hero.primary.label}
-          <ArrowDown aria-hidden className='size-4' />
-        </a>
+          <ArrowRight aria-hidden className='size-4' />
+        </Link>
       </div>
       <WorkspaceField />
     </div>

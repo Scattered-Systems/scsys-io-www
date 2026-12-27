@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import sitemap from '../src/app/sitemap';
 import { SITE } from '../src/lib/config/site';
 
 const workerConfig = Bun.JSONC.parse(
@@ -25,6 +26,20 @@ test('the site points Journal navigation at the separate application mount', () 
   expect(SITE.journal.href).toBe('/blog');
   expect(SITE.nav.filter(({ label }) => label === 'Journal')).toEqual([
     SITE.journal,
+  ]);
+});
+
+test('the main sitemap covers editorial pages and leaves the Journal independent', () => {
+  expect(
+    sitemap()
+      .map(({ url }) => url)
+      .sort(),
+  ).toEqual([
+    SITE.url,
+    SITE.url + '/about',
+    SITE.url + '/ecosystem',
+    SITE.url + '/products',
+    SITE.url + '/research',
   ]);
 });
 

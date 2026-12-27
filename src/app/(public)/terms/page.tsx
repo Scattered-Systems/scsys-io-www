@@ -5,19 +5,14 @@
  * @file - page.tsx
  */
 // imports
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/components/site/article';
 import { SITE } from '@/lib/config';
 
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: `Terms of Service for ${SITE.author.company}.`,
-  alternates: { canonical: '/terms' },
-  openGraph: {
-    title: 'Terms of Service',
-    description: `Terms of Service for ${SITE.author.company}.`,
-    url: '/terms',
-  },
-};
+export const metadata = pageMetadata(
+  '/terms',
+  'Terms of Service',
+  `Terms of Service for ${SITE.author.company}.`,
+);
 
 export default function Page() {
   return (
