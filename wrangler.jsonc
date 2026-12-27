@@ -12,7 +12,14 @@
     "directory": ".open-next/assets",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": ["/admin", "/admin/*", "/api", "/api/*"],
+    "run_worker_first": [
+      "/admin",
+      "/admin/*",
+      "/api",
+      "/api/*",
+      "/blog",
+      "/blog/*",
+    ],
   },
   "build": {
     "watch_dir": "./src",
@@ -42,6 +49,7 @@
     "binding": "IMAGES",
   },
   "services": [
+    { "binding": "JOURNAL", "service": "scsys-io-blog" },
     {
       "binding": "WORKER_SELF_REFERENCE",
       "service": "scsys-io-www",
@@ -59,7 +67,7 @@
       "id": "3c530b84276d4e87a814153df7b25330",
     },
   ],
-  // The Journal Worker will use separate path-scoped routes.
+  // The corporate Worker keeps both domains and delegates Journal requests in worker.ts.
   "routes": [
     {
       "custom_domain": true,

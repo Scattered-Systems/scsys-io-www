@@ -8,6 +8,7 @@ const workerConfig = Bun.JSONC.parse(
 ) as {
   routes: { custom_domain: boolean; pattern: string }[];
   assets: { run_worker_first: string[] };
+  services: { binding: string; service: string }[];
 };
 
 test('the main Worker owns only its existing custom domains', () => {
@@ -43,11 +44,24 @@ test('the main sitemap covers editorial pages and leaves the Journal independent
   ]);
 });
 
-test('private URL prefixes always reach the Worker before static assets', () => {
+test('API, admin and Journal URLs reach the Worker before static assets', () => {
   expect(workerConfig.assets.run_worker_first).toEqual([
     '/admin',
     '/admin/*',
     '/api',
     '/api/*',
+    '/blog',
+    '/blog/*',
   ]);
+});
+
+test('the Journal binding targets the independent service alongside OpenNext', () => {
+  expect(workerConfig.services).toContainEqual({
+    binding: 'JOURNAL',
+    service: 'scsys-io-blog',
+  });
+  expect(workerConfig.services).toContainEqual({
+    binding: 'WORKER_SELF_REFERENCE',
+    service: 'scsys-io-www',
+  });
 });
