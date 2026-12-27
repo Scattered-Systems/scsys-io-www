@@ -72,8 +72,8 @@ company and contact details at `/about`.
 bundle and its static asset directory from the source. Cloudflare serves
 fingerprinted Next.js assets with immutable caching via `public/_headers`.
 Other static files use the platform's revalidation default. The Worker handles
-`/api` and `/admin` before looking up static assets. Those paths and the
-temporary Journal index use `private, no-store`.
+`/api`, `/admin` and `/blog` before looking up static assets. API and admin
+responses and the local Journal fallback use `private, no-store`.
 
 Public configuration comes from `.env.example` and `wrangler.jsonc`.
 `NEXT_PUBLIC_SITE_URL` sets the metadata origin. Set it in the build
@@ -81,7 +81,7 @@ environment for non-production builds. `NEXT_PUBLIC_BUILD_OUTPUT` and
 `NEXT_PUBLIC_SUPABASE_URL` are optional build inputs. The reusable Turnstile
 component takes the public `NEXT_PUBLIC_CF_TURNSTILE_SITE_KEY` only if enabled.
 The site currently requires no Worker secrets. The existing Workers bindings
-are `ASSETS`, `IMAGES`, `WORKER_SELF_REFERENCE`, `NEXT_INC_CACHE_R2_BUCKET`,
+are `ASSETS`, `IMAGES`, `JOURNAL`, `WORKER_SELF_REFERENCE`, `NEXT_INC_CACHE_R2_BUCKET`,
 and `KV`. Wrangler authentication for a separately approved release comes
 from the operator's Cloudflare session or a scoped `CLOUDFLARE_API_TOKEN`.
 
@@ -96,18 +96,30 @@ local runtime variables outside the image.
 
 ### Journal cutover
 
-The main Worker serves `scsys.io` and `www.scsys.io` as Custom Domains. Journal
-links make a full page navigation to `/blog`. The main site has an unindexed
-fallback at that path for local development and before cutover.
+The corporate Worker keeps both Custom Domains. Only `scsys.io/blog` and its
+`/blog/` descendants go to the same-account `scsys-io-blog` Worker through
+the `JOURNAL` service binding. The original request carries the full path,
+query and method. The Journal controls caching for these responses.
 
-Reserve only `/blog` and `/blog/*` for the Journal Worker. Keep its assets and
-sitemap under `/blog/`. The main Worker continues to own the site root,
-`/robots.txt`, and `/sitemap.xml`. Cloudflare
-[Routes run before a Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#interaction-with-routes)
-and [match against the full URL, including query strings](https://developers.cloudflare.com/workers/configuration/routing/routes/#matching-behavior).
-Before launch, verify `/blog`, `/blog?utm_source=check`, `/blog/`, and a nested
-Journal page and asset on both hosts. Confirm that `/`, `/ecosystem`, `/products`, `/research`, `/about`, `/blogger`,
-and the main site's robots and sitemap still reach the main Worker.
+Keep `www.scsys.io`, `/blogger`, root assets, `/robots.txt` and `/sitemap.xml`
+with the corporate site. Journal links use full-page navigation. The unindexed
+fallback remains for requests served directly by Next.js.
+
+Before merging, verify the intended standalone release is deployed in the same
+account with its public snapshot and no direct routes. For local checks, set
+`JOURNAL_ROOT` to the release checkout with its public `dist/` already built.
+Disable Wrangler's local origin inference so each request keeps its test host.
+
+```sh
+bun run wrangler dev --local --ip 127.0.0.1 --port 8787 --infer-origin-from-routes=false \
+  -c wrangler.jsonc -c "$JOURNAL_ROOT/wrangler.jsonc"
+```
+
+Send requests to `127.0.0.1:8787` with `Host: scsys.io`. Check `/blog`,
+`/blog?source=check`, `/blog/`, a nested asset, `/blog/rss.xml` and
+`/blog/sitemap.xml`. Confirm that `Host: www.scsys.io` still serves the
+fallback. Repeat the host and sibling checks after deployment. To roll back,
+restore the previous corporate Worker version with its original bindings.
 
 ### Containers
 
