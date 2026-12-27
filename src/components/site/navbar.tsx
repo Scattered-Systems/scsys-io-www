@@ -5,8 +5,9 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { SITE } from '@/lib/config';
 import { ScsysLogo } from './logo';
+import { SiteNavLink } from './nav-link';
 import { ThemeToggle } from './theme-toggle';
-import { ctaPrimary } from './cta';
+import { ctaPrimary, ctaSecondary } from './cta';
 
 const MENU_ID = 'site-mobile-menu';
 const HASH_IDS = SITE.nav
@@ -45,7 +46,7 @@ export const Navbar = () => {
     document.body.style.overflow = 'hidden';
     dialog.showModal();
     closeRef.current?.focus();
-    const desktop = window.matchMedia('(min-width: 1024px)');
+    const desktop = window.matchMedia('(min-width: 64rem)');
     const onResize = () => {
       if (desktop.matches) dialog.close();
     };
@@ -67,7 +68,7 @@ export const Navbar = () => {
       <header className='fixed inset-x-0 top-0 z-50 border-b border-border bg-background'>
         <nav
           aria-label='Main navigation'
-          className='site-container flex min-h-20 items-center justify-between gap-4'
+          className='site-container flex min-h-20 items-center justify-between gap-1'
         >
           <Link
             href='/'
@@ -78,9 +79,9 @@ export const Navbar = () => {
           </Link>
           <div className='hidden items-center lg:flex'>
             {SITE.nav.map((link) => (
-              <Link
+              <SiteNavLink
                 key={link.href}
-                href={link.href}
+                link={link}
                 aria-current={
                   current(link.href)
                     ? link.href.startsWith('/#')
@@ -89,15 +90,13 @@ export const Navbar = () => {
                     : undefined
                 }
                 className='site-nav-link'
-              >
-                {link.label}
-              </Link>
+              />
             ))}
           </div>
           <div className='flex items-center gap-2'>
             <a
               href={SITE.cta.href}
-              className={`${ctaPrimary} hidden lg:inline-flex`}
+              className={`${ctaSecondary} hidden lg:inline-flex`}
             >
               {SITE.cta.label}
             </a>
@@ -160,9 +159,9 @@ export const Navbar = () => {
           className='site-container flex flex-col py-8'
         >
           {SITE.nav.map((link) => (
-            <Link
+            <SiteNavLink
               key={link.href}
-              href={link.href}
+              link={link}
               onClick={close}
               aria-current={
                 current(link.href)
@@ -172,9 +171,7 @@ export const Navbar = () => {
                   : undefined
               }
               className='border-b border-border py-5 text-2xl hover:underline'
-            >
-              {link.label}
-            </Link>
+            />
           ))}
           <a
             href={SITE.cta.href}

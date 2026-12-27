@@ -1,0 +1,10 @@
+# Use the same pinned Node and Bun as the standalone image.
+# Include only build inputs so credentials and local artifacts stay on the host.
+source=$(host | directory . --include '.dockerignore,Dockerfile,package.json,bun.lock,tsconfig.json,next.config.ts,postcss.config.mjs,eslint.config.mjs,open-next.config.ts,open-next-worker.d.ts,worker.ts,wrangler.jsonc,src/**,public/**,tests/**')
+
+$source |
+  docker-build --target dependencies |
+  with-directory /usr/src/app "$source" |
+  with-exec bun run verify |
+  with-exec bun run cf:build |
+  sync

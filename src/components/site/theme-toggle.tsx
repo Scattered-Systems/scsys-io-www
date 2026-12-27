@@ -38,7 +38,10 @@ export const ThemeToggle: React.FC<React.ComponentProps<typeof Button>> = ({
       size='icon'
       variant='ghost'
       aria-label={label}
-      className={cn('size-11 text-foreground hover:text-foreground', className)}
+      className={cn(
+        'size-[44px] text-foreground hover:text-foreground',
+        className,
+      )}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       {...props}
     >

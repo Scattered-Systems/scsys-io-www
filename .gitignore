@@ -165,3 +165,8 @@
 **/contracts/artifacts
 **/contracts/cache
 **/typechain-types
+# Local environment tooling and generated Worker types
+.direnv/
+.dev.vars
+.dev.vars.*
+cloudflare-env.d.ts

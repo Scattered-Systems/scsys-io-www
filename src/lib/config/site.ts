@@ -5,6 +5,13 @@ export type Fact = { label: string; value: string };
 
 const contact = { label: 'Get in touch', href: 'mailto:support@scsys.io' };
 
+const journal = {
+  label: 'Journal',
+  href: '/blog',
+  description: 'Notes from Scattered-Systems on the products we’re building.',
+  fallback: 'The Journal is coming soon.',
+} as const;
+
 export const SITE = {
   name: 'Scattered-Systems',
   short: 'scsys',
@@ -22,19 +29,17 @@ export const SITE = {
   },
   tagline: 'Harmonizing compute. Distributing possibility.',
   intro:
-    'Scattered-Systems is building an ecosystem for digital spaces people can shape, work in, and connect on their own terms.',
+    'Scattered-Systems is building a digital workspace that fits the way you research, write, and work with others.',
   hero: {
-    lines: ['HARMONIZING COMPUTE.', 'DISTRIBUTING POSSIBILITY.'],
+    lines: ['Digital spaces', 'you can shape.'],
     primary: { label: 'Explore the ecosystem', href: '/#ecosystem' },
-    secondary: contact,
-    note: 'Product direction, grounded in research.',
   },
   nav: [
     { label: 'Ecosystem', href: '/#ecosystem' },
     { label: 'Proton', href: '/#proton' },
     { label: 'Reaction', href: '/#reaction' },
     { label: 'About', href: '/about' },
-    { label: 'Journal', href: '/blog' },
+    journal,
   ] satisfies NavLink[],
   socials: [
     {
@@ -52,58 +57,13 @@ export const SITE = {
   email: 'support@scsys.io',
   cta: contact,
   ecosystem: {
-    title: 'Individual agency. Shared possibility.',
-    lede: 'Two complementary products guide the ecosystem: a workspace for your own work, and a relational application for working with others.',
-    note: 'These are product and research directions. Availability and capabilities will be described as they are established.',
-    projects: [
-      {
-        name: 'Proton',
-        role: 'Generative workspace',
-        description:
-          'A personal environment for creating, reading, and managing digital work.',
-        status: 'Product direction',
-        href: '/#proton',
-      },
-      {
-        name: 'Reaction',
-        role: 'Relational collaboration',
-        description:
-          'Opportunity, coordination, and exchange across independently controlled environments.',
-        status: 'Product direction',
-        href: '/#reaction',
-      },
-      {
-        name: 'Eryon',
-        role: 'Proposed compute substrate',
-        description:
-          'Research toward a distributed virtual operating system supporting the ecosystem.',
-        status: 'Research · proposed',
-        href: '/#eryon',
-      },
-    ],
+    title: 'From a first draft to a shared project.',
+    lede: 'Imagine writing a field guide. You’ve gathered maps, notes, and sketches. Now a friend wants to help. How do you work on the same guide when you each organize things differently?',
   },
   proton: {
     name: 'Proton',
-    title: 'A workspace that starts with you.',
-    lede: 'Proton is a generative digital workspace. Its current priority is the portal, workspace manager, and editor: a coherent place to create, read, organize, and return to your work.',
-    status: 'Current product direction',
-    features: [
-      {
-        title: 'Create and edit',
-        description:
-          'Purposeful reader and editor views are the starting point for useful work.',
-      },
-      {
-        title: 'Keep work connected',
-        description:
-          'Workspace navigation and retained resources give the environment continuity.',
-      },
-      {
-        title: 'Shape the environment',
-        description:
-          'The broader direction is an adaptable visual shell for permitted resources and services.',
-      },
-    ],
+    title: 'A space of your own',
+    lede: 'We’re designing Proton as a personal workspace. The idea is to arrange your maps and notes alongside a draft, then pick up where you left off when you come back.',
     cta: {
       label: 'Ask about Proton',
       href: 'mailto:support@scsys.io?subject=Proton',
@@ -111,48 +71,29 @@ export const SITE = {
   },
   reaction: {
     name: 'Reaction',
-    title: 'Connection, with independence intact.',
-    lede: 'Reaction is the relational application for collaboration, opportunity, and exchange. Its direction brings people and organizations together across environments they control independently.',
-    detail:
-      'Relationships give shared work its context. Participation, coordination, and enterprise belong here, while each environment retains its own boundaries.',
-    status: 'Product direction',
+    title: 'A way to work together',
+    lede: 'Our vision for Reaction is to connect independent workspaces. You could organize the guide by chapter while your friend works by location, both contributing to the same project.',
     cta: {
       label: 'Ask about Reaction',
       href: 'mailto:support@scsys.io?subject=Reaction',
     },
   },
-  eryon: {
-    title: 'Research beneath the experience.',
-    lede: 'Eryon is a proposed distributed virtual operating system and compute substrate. Its research explores the foundations for execution, state, and resource placement.',
-    note: 'This is a research direction, not a claim of a deployed distributed OS or guaranteed runtime behavior.',
-    // Do not turn internal Plant/VNode definitions or proof results into marketing claims.
-    cta: {
-      label: 'Discuss the research',
-      href: 'mailto:support@scsys.io?subject=Eryon%20research',
-    },
-  },
-  aboutTitle: 'Building for people and the systems they share.',
+  aboutTitle: 'About Scattered-Systems',
   about: [
-    'Scattered-Systems is an ecosystem and platform company founded by Joe McCain III. We bring research and engineering together around a long-term goal: more agency over the digital spaces where people live and work.',
-    'Proton centers the individual workspace. Reaction centers relationships and shared opportunity. Research into the enabling foundations supports that direction, with each capability judged by its own evidence.',
+    'Joe McCain III founded Scattered-Systems to give people more say in how they work online. We’re building an ecosystem of connected products that lets each person shape their own digital space.',
+    'Proton is our vision for a personal workspace. Reaction explores how people and organizations could work together across those spaces.',
   ],
   facts: [
     { label: 'Company', value: 'Scattered-Systems, LLC' },
     { label: 'Founder', value: 'Joe McCain III' },
-    { label: 'Products', value: 'Proton · Reaction' },
-    { label: 'Research', value: 'Eryon' },
+    { label: 'Product direction', value: 'Proton · Reaction' },
   ] satisfies Fact[],
   contact: {
-    title: 'Start a conversation.',
+    title: 'How do you work?',
     description:
-      'Interested in the company, the product direction, or the research? Get in touch with Scattered-Systems.',
+      'Tell us what you’d want in your workspace, or ask us about our plans for Proton and Reaction.',
   },
-  journal: {
-    title: 'The journal.',
-    description:
-      'Notes from Scattered-Systems on our products, research, and engineering.',
-    empty: 'No articles published yet.',
-  },
+  journal,
 } as const;
 export type Site = typeof SITE;
 export default SITE;

@@ -1,8 +1,6 @@
-ARG NODE_VERSION=24.19.0
-ARG BUN_VERSION=1.3.10
-
-FROM oven/bun:${BUN_VERSION} AS bun
-FROM node:${NODE_VERSION}-bookworm-slim AS builder
+FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS bun
+FROM node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 AS node
+FROM node AS dependencies
 
 WORKDIR /usr/src/app
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
@@ -11,12 +9,13 @@ ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
+FROM dependencies AS builder
 COPY . .
 ENV NODE_ENV=production \
     NEXT_PUBLIC_BUILD_OUTPUT=standalone
 RUN bun run build
 
-FROM node:${NODE_VERSION}-bookworm-slim AS runner
+FROM node AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production \

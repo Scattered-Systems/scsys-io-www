@@ -38,9 +38,12 @@ const eslintConfig = defineConfig([
   globalIgnores([
     '.next/**',
     '.open-next/**',
+    '.wrangler/**',
+    '.direnv/**',
     'out/**',
     'build/**',
     'next-env.d.ts',
+    'cloudflare-env.d.ts',
     '.remember/**',
   ]),
   // the next-themes mounted-gate (setState in an effect) is a deliberate,

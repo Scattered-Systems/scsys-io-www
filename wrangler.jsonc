@@ -1,71 +1,75 @@
 {
-    "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "scsys-io-www",
-    "main": "worker.ts",
-    "compatibility_date": "2026-08-22",
-    "compatibility_flags": [
-        "global_fetch_strictly_public",
-        "nodejs_compat"
-    ],
-    "keep_names": false,
-    "workers_dev": true,
-    "preview_urls": true,
-    "assets": {
-        "binding": "ASSETS",
-        "directory": ".open-next/assets"
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "scsys-io-www",
+  "main": "worker.ts",
+  "compatibility_date": "2026-08-22",
+  "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
+  "keep_names": false,
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "run_worker_first": ["/admin", "/admin/*", "/api", "/api/*"],
+  },
+  "build": {
+    "watch_dir": "./src",
+    "command": "bun run cf:build",
+    "cwd": ".",
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "head_sampling_rate": 1,
     },
-    "build": {
-        "watch_dir": "./src",
-        "command": "bun run cf:build",
-        "cwd": "."
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.05,
     },
-    "observability": {
-        "logs": {
-            "enabled": true,
-            "invocation_logs": true
-        },
-        "traces": {
-            "enabled": true
-        }
+  },
+  // Public runtime values. Set NEXT_PUBLIC_* in the build environment too.
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://scsys.io",
+  },
+  "secrets": {
+    "required": [],
+  },
+  "images": {
+    "binding": "IMAGES",
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "scsys-io-www",
     },
-    "images": {
-        "binding": "IMAGES"
+  ],
+  "r2_buckets": [
+    {
+      "binding": "NEXT_INC_CACHE_R2_BUCKET",
+      "bucket_name": "scsys-io-www-opennext-cache",
     },
-    "secrets_store_secrets": [],
-    "vars": {
-        "NEXT_PUBLIC_SITE_URL": "https://scsys.io",
-        "NEXT_TELEMETRY_DISABLED": 1,
-        "NODE_ENV": "production",
-        "NODE_VERSION": "26"
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "3c530b84276d4e87a814153df7b25330",
     },
-    "services": [
-        {
-            "binding": "WORKER_SELF_REFERENCE",
-            "service": "scsys-io-www"
-        }
-    ],
-    "r2_buckets": [
-        {
-            "binding": "NEXT_INC_CACHE_R2_BUCKET",
-            "bucket_name": "scsys-io-www-opennext-cache"
-        }
-    ],
-    "kv_namespaces": [
-        {
-            "binding": "KV",
-            "id": "3c530b84276d4e87a814153df7b25330"
-        }
-    ],
-    "routes": [
-        {
-            "custom_domain": true,
-            "pattern": "scsys.io",
-            "zone_id": "8b72307ff6dd06394a27edd1fc2db2f3"
-        },
-        {
-            "custom_domain": true,
-            "pattern": "www.scsys.io",
-            "zone_id": "8b72307ff6dd06394a27edd1fc2db2f3"
-        }
-    ]
+  ],
+  // The Journal Worker will use separate path-scoped routes.
+  "routes": [
+    {
+      "custom_domain": true,
+      "pattern": "scsys.io",
+      "zone_id": "8b72307ff6dd06394a27edd1fc2db2f3",
+    },
+    {
+      "custom_domain": true,
+      "pattern": "www.scsys.io",
+      "zone_id": "8b72307ff6dd06394a27edd1fc2db2f3",
+    },
+  ],
 }

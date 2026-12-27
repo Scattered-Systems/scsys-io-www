@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SITE } from '@/lib/config';
 import { ScsysLogo } from './logo';
+import { SiteNavLink } from './nav-link';
 
 export const Footer = () => (
   <footer className='border-t border-border bg-card'>
@@ -14,7 +15,6 @@ export const Footer = () => (
           >
             <ScsysLogo aria-hidden='true' />
           </Link>
-          <p className='mt-3 text-sm text-muted-foreground'>{SITE.name}</p>
           <p className='mt-5 max-w-xs text-lg'>{SITE.tagline}</p>
         </div>
         <nav
@@ -22,13 +22,11 @@ export const Footer = () => (
           className='flex flex-col items-start'
         >
           {SITE.nav.map((link) => (
-            <Link
+            <SiteNavLink
               key={link.href}
-              href={link.href}
+              link={link}
               className='inline-flex min-h-11 items-center text-sm text-muted-foreground hover:underline'
-            >
-              {link.label}
-            </Link>
+            />
           ))}
         </nav>
         <nav aria-label='Elsewhere' className='flex flex-col items-start'>

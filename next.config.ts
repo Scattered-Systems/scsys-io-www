@@ -49,6 +49,12 @@ function nextConfigImages({
 }
 
 const nextConfig: NextConfig = {
+  async headers() {
+    return ['/admin/:path*', '/api/:path*', '/blog'].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
+    }));
+  },
   compress: true,
   reactCompiler: true,
   images: nextConfigImages(),
